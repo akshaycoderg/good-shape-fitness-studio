@@ -262,40 +262,78 @@ export const trainers = [
   },
 ];
 
-export type ResultPair = {
+export type Transformation = {
   id: string;
-  label: string;
-  focus: string;
+  title: string;
+  category: string;
+  extraCategory?: string;
+  description: string;
   before: string;
   after: string;
+  beforeAlt: string;
+  afterAlt: string;
 };
 
 /**
- * DEMO before/after pairs. Replace the JPG files in public/images/results/
- * (before-1.jpg / after-1.jpg, etc.) with real member photos, ideally with
- * written consent, before presenting them as genuine results.
+ * Illustrative before/after pairs supplied as a single 2x2 collage sheet and
+ * split into individual layers. These are NOT verified member results.
+ * Replace the JPG files in public/images/transformations/ (before-1.jpg /
+ * after-1.jpg, etc.) with consented real photographs before presenting them
+ * as genuine results. Keep both images in a pair the same aspect ratio.
  */
-export const results: ResultPair[] = [
+export const transformations: Transformation[] = [
   {
-    id: "result-1",
-    label: "Demo Pair 01",
-    focus: "Strength & Conditioning",
-    before: "/images/results/before-1.jpg",
-    after: "/images/results/after-1.jpg",
+    id: "transformation-1",
+    title: "Skinny to Muscular",
+    category: "Muscle Gain",
+    description:
+      "Focused resistance training for members working towards a stronger, more developed physique.",
+    before: "/images/transformations/before-1.jpg",
+    after: "/images/transformations/after-1.jpg",
+    beforeAlt:
+      "Illustrative before visual for the skinny to muscular transformation — not a verified member result.",
+    afterAlt:
+      "Illustrative after visual for the skinny to muscular transformation — not a verified member result.",
   },
   {
-    id: "result-2",
-    label: "Demo Pair 02",
-    focus: "Consistency & Physique",
-    before: "/images/results/before-2.jpg",
-    after: "/images/results/after-2.jpg",
+    id: "transformation-2",
+    title: "Fat Loss Transformation",
+    category: "Fat Loss",
+    description:
+      "Structured training and conditioning for members working towards a leaner, athletic physique.",
+    before: "/images/transformations/before-2.jpg",
+    after: "/images/transformations/after-2.jpg",
+    beforeAlt:
+      "Illustrative before visual for the fat loss transformation — not a verified member result.",
+    afterAlt:
+      "Illustrative after visual for the fat loss transformation — not a verified member result.",
   },
   {
-    id: "result-3",
-    label: "Demo Pair 03",
-    focus: "Weight Management",
-    before: "/images/results/before-3.jpg",
-    after: "/images/results/after-3.jpg",
+    id: "transformation-3",
+    title: "Fitness Transformation",
+    category: "Fat Loss",
+    description:
+      "Supportive coaching and conditioning for members working towards a leaner, fitter physique.",
+    before: "/images/transformations/before-3.jpg",
+    after: "/images/transformations/after-3.jpg",
+    beforeAlt:
+      "Illustrative before visual for the fitness transformation — not a verified member result.",
+    afterAlt:
+      "Illustrative after visual for the fitness transformation — not a verified member result.",
+  },
+  {
+    id: "transformation-4",
+    title: "Strength & Muscle Gain",
+    category: "Muscle Gain",
+    extraCategory: "Strength Training",
+    description:
+      "Strength-focused training for members working towards a toned, visibly stronger physique.",
+    before: "/images/transformations/before-4.jpg",
+    after: "/images/transformations/after-4.jpg",
+    beforeAlt:
+      "Illustrative before visual for the strength and muscle gain transformation — not a verified member result.",
+    afterAlt:
+      "Illustrative after visual for the strength and muscle gain transformation — not a verified member result.",
   },
 ];
 

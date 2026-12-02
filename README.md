@@ -24,7 +24,7 @@ A single-page gym website built with Next.js 16, React 19 and Tailwind CSS 4.
 | Trainer demo profiles | `lib/site.ts` → `trainers` |
 | Google reviews | `lib/site.ts` → `reviews` |
 | Gallery images and captions | `lib/site.ts` → `gallery` |
-| Before/after slider pairs | `lib/site.ts` → `results` and `public/images/results/` |
+| Before/after sliders | `lib/site.ts` → `transformations` and `public/images/transformations/` |
 | Global colours and typography | `app/globals.css` |
 | Metadata / JSON-LD | `app/layout.tsx` |
 
@@ -39,11 +39,13 @@ No verified membership prices were provided, so every plan displays **Contact fo
 - `about.jpg`, `gallery-1.jpg` … `gallery-5.jpg` and `program-1.jpg` … `program-7.jpg` are generated from those supplied photographs.
 - Gallery slots 6–8, the trainer cards and the bottom CTA background use the template photography.
 
-### Before/after results slider
+### Before/after transformations slider
 
-The Results section (after the Gallery) has three draggable comparison cards. Each card reads a **before** and **after** image from `public/images/results/` (`before-1.jpg` / `after-1.jpg`, and so on). The current files are generated demo visuals and are clearly labelled **Demo**.
+The Results section (after the Gallery) has four independent draggable comparison cards. Each card reads a **before** and **after** image from `public/images/transformations/` (`before-1.jpg` / `after-1.jpg`, and so on). Each slider starts fully at the left, showing the complete black-and-white before photograph, and reveals the full-colour after photograph as the handle is dragged right.
 
-To show real results, overwrite those six JPGs with real member before/after photos (same orientation, roughly 4:5 portrait) after getting written consent. No code changes are needed. Labels, focus text and card order live in `lib/site.ts` → `results`.
+The supplied collage sheet was a 2×2 grid of collages read left to right, top to bottom: card 1 (top-left), card 2 (top-right), card 3 (bottom-left), card 4 (bottom-right). Within each collage the left photograph is the before and the right photograph is the after. All eight layers were cropped to identical 720×960 JPGs; the before layer is desaturated with a CSS `grayscale(100%)` filter so only it is black and white.
+
+These are generated illustrative visuals, not verified member results. To show real results, overwrite the eight JPGs with consented photographs of the same aspect ratio (3:4 portrait) and update the titles, categories and descriptions in `lib/site.ts` → `transformations`. No component changes are needed.
 
 ### Reviews
 
